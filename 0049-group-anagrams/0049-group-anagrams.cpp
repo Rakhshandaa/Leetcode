@@ -3,15 +3,17 @@ class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
 
-        map<string, vector<string>> mp;
+        map<vector<int>, vector<string>> mp;
 
         for (int i = 0; i < strs.size(); i++) {
 
-            string s = strs[i];
+            vector<int> freq(26, 0);
 
-            sort(s.begin(), s.end());
+            for (int j = 0; j < strs[i].size(); j++) {
+                freq[strs[i][j] - 'a']++;
+            }
 
-            mp[s].push_back(strs[i]);
+            mp[freq].push_back(strs[i]);
         }
 
         vector<vector<string>> ans;
